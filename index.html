@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Month!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif, Tahoma;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #a8edd9 0%, #fed6e3 100%);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h1 {
+            color: #ff6b81;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn:hover {
+            background: #ff4757;
+            transform: translateY(-2px);
+        }
+
+        /* เอฟเฟกต์หัวใจร่วง */
+        .heart {
+            position: absolute;
+            top: -10px;
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="title">✨ Happy New Month! ✨</h1>
+        <p id="message">สวัสดีเดือนใหม่! ขอให้เดือนนี้ใจดีกับเธอนะ มีแต่ความสุข รอยยิ้ม และความราบรื่นในทุกๆ เรื่องเลย 💖</p>
+        <button class="btn" onclick="changeMessage()">กดเพื่อรับพลังบวก 🌟</button>
+    </div>
+
+    <script>
+        // รายการคำอวยพรสุ่มเมื่อกดปุ่ม
+        const wishes = [
+            "ขอให้เป็นเดือนที่ดี รวยๆ เฮงๆ มีเงินใช้ไม่ขาดมือ! 💰",
+            "ขอให้ค้นพบความสุขเล็กๆ ในทุกวันของเดือนนี้นะ 😊",
+            "เหนื่อยก็พัก เดือนนี้เก่งมากแล้ว และจะเก่งขึ้นอีก! 💪✨",
+            "ขอให้เจอแต่คนใจดี และเรื่องราวดีๆ ตลอดทั้งเดือน 🌸",
+            "ทานของอร่อยๆ นอนหลับเต็มอิ่ม สุขภาพแข็งแรงนะ! 🍰"
+        ];
+
+        function changeMessage() {
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            document.getElementById('message').innerText = randomWish;
+        }
+
+        // ฟังก์ชันสร้างหัวใจร่วง
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // สุ่มสัญลักษณ์
+            const icons = ['🌸', '💖', '✨', '☁️', '🌷'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            heart.style.opacity = Math.random();
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
